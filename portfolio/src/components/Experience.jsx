@@ -24,6 +24,16 @@ export default function Experience() {
                 <p className="text-xs text-faint">Date: {e.date}</p>
                 <h3 className="mt-3 text-lg font-bold text-fg">{e.title}</h3>
                 <p className="text-sm text-dim">{e.place}</p>
+                {e.link && (
+                  <a
+                    href={e.link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 inline-block text-xs text-green hover:underline"
+                  >
+                    {e.link.label} ↗
+                  </a>
+                )}
                 <ul className="mt-3 space-y-2 font-sans text-sm leading-relaxed text-fg/90">
                   {e.points.map((pt) => (
                     <li key={pt} className="flex gap-2">
@@ -61,7 +71,7 @@ export default function Experience() {
                             className="text-green hover:underline"
                             aria-label={`Verify ${c.name} certificate`}
                           >
-                            verify ↗
+                            {c.linkLabel ?? 'verify'} ↗
                           </a>
                         </>
                       )}

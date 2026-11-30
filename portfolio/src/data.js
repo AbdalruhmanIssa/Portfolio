@@ -6,17 +6,26 @@ const img = (path) => `${import.meta.env.BASE_URL}images/${path}`
 export const profile = {
   name: 'Abdulrahman Issa',
   handle: 'abdulrahman',
-  role: 'Software Engineer · .NET Backend · Full Stack',
-  location: 'Saudi Arabia · Transferable Iqama',
-  status: 'Open to software, backend and full-stack roles',
+  role: 'Software Engineer · Python/Django · .NET · Full Stack',
+  location: 'Riyadh, Saudi Arabia · Transferable Iqama',
+  status: 'Software Engineer at DStation, always happy to connect',
   summary:
-    'Computer Systems Engineering graduate (2026) who builds REST APIs, auth, real-time features, payment integrations and cloud deployments with C#, ASP.NET Core, EF Core and SQL Server, plus React on the front end and Python/FastAPI for AI services.',
+    'Software Engineer at DStation, building enterprise data governance and compliance software with Python, Django and Django REST Framework, test-first (TDD) and domain-driven (DDD). Background in .NET and full-stack development: C#, ASP.NET Core, EF Core, SQL Server/PostgreSQL and React, with automated testing, CI/CD and cloud deployments on Azure and Google Cloud.',
+  // the neofetch block in the hero
+  facts: [
+    ['role', 'Software Engineer @ DStation'],
+    ['focus', 'Python/Django · .NET · full stack'],
+    ['now', 'Python, Django, DRF · TDD + DDD'],
+    ['stack', 'C#, ASP.NET Core, EF Core, React'],
+    ['data', 'PostgreSQL, SQL Server'],
+    ['domain', 'Data governance · NDMO, NDI, PDPL'],
+    ['location', 'Riyadh, Saudi Arabia'],
+  ],
   email: 'abdalruhman.issa04@gmail.com',
   cv: `${import.meta.env.BASE_URL}Abdulrahman_Issa_CV.pdf`,
   links: {
     github: GH,
     linkedin: 'https://www.linkedin.com/in/abdalruhman-issa',
-    codeforces: 'https://codeforces.com/profile/Abdalrahman-Tomeh',
   },
 }
 
@@ -24,24 +33,26 @@ export const featured = [
   {
     id: 'brainova',
     name: 'Brainova',
-    tagline: 'AI brain-tumor MRI analysis platform',
-    period: 'Feb 2026 – May 2026',
+    tagline: 'AI brain-tumor MRI training platform',
+    period: 'Feb 2026 – May 2026 · maintained since',
     context: 'Graduation project, PTUK · Team of 3',
     role: 'My role: .NET backend + Python/TensorFlow AI inference service',
     summary:
-      'A training platform for radiology students: upload an MRI, get an explainable AI prediction with a Grad-CAM heatmap, write a diagnostic report and receive supervisor feedback in real time.',
+      'A training platform for radiology students: upload an MRI, get an explainable AI prediction with a Grad-CAM heatmap, write a diagnostic report and receive supervisor feedback in real time. I have kept hardening it after graduation with tests, CI/CD, security fixes and observability.',
     highlights: [
-      'Built a 3-tier (PL/BLL/DAL) ASP.NET Core REST API with EF Core, ASP.NET Identity + JWT and role-based access for students, supervisors and admins.',
-      'Built the FastAPI inference service on Google Cloud Run serving a TensorFlow/Keras EfficientNet CNN from Cloud Storage for four-class MRI analysis.',
-      'Engineered OpenCV brain-region cropping and MRI validation, test-time augmentation and Grad-CAM heatmaps to localize suspect regions.',
-      'Added SignalR real-time notifications and exportable PDF case reports.',
+      'Built a 3-tier ASP.NET Core API with four roles (SuperAdmin, Admin, Supervisor, Student); service-layer rules enforce the case lifecycle (upload → prediction → report → review), and every prediction goes through the backend, which stores the result.',
+      'Built the FastAPI + TensorFlow inference service (EfficientNet-B1 with Grad-CAM) on Google Cloud Run; it validates that an upload is really a brain MRI and rejects anything else.',
+      'Wrote 263 unit tests (xUnit, Moq, FluentAssertions) and set up GitHub Actions CI, a gated deploy to Azure App Service with a post-deploy health check, and gitleaks secret scanning.',
+      'Secured the API with JWT in HttpOnly cookies plus CSRF protection, case-ownership checks on MRI and heatmap images, and rate-limited password-reset codes; added Serilog structured logging and /health/live + /health/ready endpoints.',
+      'Delivered SignalR real-time notifications, QuestPDF case reports and role-based dashboards.',
+      'In progress: a plain-language explanation endpoint for each prediction, with an optional LLM whose output is checked in code and falls back to a safe template.',
     ],
-    stack: ['ASP.NET Core', 'EF Core', 'SQL Server', 'Identity + JWT', 'SignalR', 'Python', 'FastAPI', 'TensorFlow/Keras', 'OpenCV', 'Cloud Run', 'Azure'],
+    stack: ['ASP.NET Core', 'EF Core', 'SQL Server', 'Identity + JWT', 'SignalR', 'QuestPDF', 'Serilog', 'xUnit', 'GitHub Actions', 'Python', 'FastAPI', 'TensorFlow/Keras', 'OpenCV', 'Azure App Service', 'Cloud Run'],
     architecture: [
-      { label: 'React SPA', note: 'teammate', mine: false },
-      { label: 'ASP.NET Core API', note: 'EF Core · SignalR · JWT', mine: true },
+      { label: 'React SPA', note: 'teammates', mine: false },
+      { label: 'ASP.NET Core API', note: 'Azure App Service · SignalR', mine: true },
       { label: 'FastAPI service', note: 'Cloud Run', mine: true },
-      { label: 'EfficientNet CNN', note: 'Grad-CAM · GCS', mine: true },
+      { label: 'EfficientNet-B1', note: 'Grad-CAM', mine: true },
     ],
     gallery: [
       { src: img('brainova/app-ai-result.jpg'), name: 'ai-result.png', caption: 'AI diagnosis with Grad-CAM heatmap, served by my FastAPI service' },
@@ -59,25 +70,25 @@ export const featured = [
       { label: 'ai-service', href: `${GH}/Brainova_AI` },
       { label: 'api-docs', href: 'https://documenter.getpostman.com/view/42948249/2sBXcHiyt3' },
     ],
-    credit: { label: 'Frontend built by a teammate', href: 'https://github.com/shathazyadeh/BrainovaProject' },
+    credit: { label: 'Frontend built by teammates',href: 'https://github.com/shathazyadeh/BrainovaProject' },
   },
   {
     id: 'timesheet',
     name: 'TimeSheet',
     tagline: 'Project hours, two-step approvals and budgets',
     period: 'Oct 2026',
-    context: 'Personal project · Full stack',
+    context: 'Hiring technical assignment · Full stack',
     role: 'Built end to end: .NET 10 API + React web app',
     summary:
-      'Employees log hours on their projects, a manager approves them, then a director. Approved hours count against each project budget, and every role gets its own dashboard and reports.',
+      'Built as a technical assignment for a company’s hiring process, and the company asked to adopt the system afterward. Employees log hours on their projects, a manager approves them, then a director. Approved hours count against each project budget, and every role gets its own dashboard and reports.',
     highlights: [
       'Two-step approval workflow (PendingManager → PendingDirector → Approved) with reject, cancel, reopen and a full review history.',
       'Business rules enforced in the service layer and backed by the database: 12-hour daily cap, one entry per project per day, no future dates.',
-      'Concurrency-safe: SERIALIZABLE transactions for cross-row checks and RowVersion so two reviewers can never approve the same entry.',
+      'Concurrency-safe: SERIALIZABLE transactions for cross-row checks and a RowVersion token (PostgreSQL xmin) so two reviewers can never approve the same entry.',
       'Budget health from approved hours, period balances, director portfolio and PDF export with QuestPDF.',
-      'Unit tests (xUnit, Moq, FluentAssertions) plus integration tests on a real SQL Server.',
+      'Unit tests (xUnit, Moq, FluentAssertions) plus integration tests on a real PostgreSQL database, including race conditions.',
     ],
-    stack: ['.NET 10', 'ASP.NET Core', 'EF Core', 'SQL Server', 'Identity + JWT', 'QuestPDF', 'xUnit', 'React 19', 'MUI', 'TanStack Query'],
+    stack: ['.NET 10', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Identity + JWT', 'QuestPDF', 'xUnit', 'Docker', 'React 19', 'MUI', 'TanStack Query'],
     gallery: [
       { src: img('timesheet/01-employee-dashboard.jpg'), name: 'employee.png', caption: 'Employee dashboard: daily cap, weekly hours, approvals waiting and rejected entries' },
       { src: img('timesheet/11-director-approvals-budget-impact.jpg'), name: 'approvals.png', caption: 'Director approvals: flags the entry that would push a project over budget' },
@@ -99,8 +110,8 @@ export const projects = [
     tagline: 'Streaming service backend',
     period: 'Nov 2025 – Dec 2025',
     summary:
-      'Layered PL/BLL/DAL backend for a streaming platform: titles, episodes, subscription plans, viewer profiles, favorites and subtitles, with Stripe payments. Deployed on MonsterASP.',
-    stack: ['ASP.NET Core', 'EF Core', 'Stripe', 'Scalar', '3-tier'],
+      'Solo 3-tier (PL/BLL/DAL) streaming API: titles, episodes, ingest jobs, watch progress, viewer profiles, favorites and subtitles, with Stripe subscriptions. Deployed on MonsterASP.',
+    stack: ['ASP.NET Core', 'EF Core', 'SQL Server', 'Identity + JWT', 'Stripe', 'Scalar'],
     images: [
       { src: img('other/silverhand-api-crop.jpg'), alt: 'Silverhand Titles endpoints in the Scalar API reference' },
       { src: img('other/silverhand-api.jpg'), alt: 'Silverhand API reference: titles, episodes, plans, payments, subscriptions' },
@@ -155,18 +166,33 @@ export const projects = [
 ]
 
 export const skills = {
-  languages: ['C#', 'Python', 'Java', 'C++', 'JavaScript', 'SQL'],
-  backend: ['ASP.NET Core Web API / MVC', 'Entity Framework Core', 'FastAPI', 'REST APIs', 'ASP.NET Identity', 'SignalR'],
-  frontend: ['React', 'Vite', 'Tailwind CSS', 'Bootstrap', 'HTML', 'CSS'],
+  languages: ['Python', 'C#', 'SQL', 'JavaScript', 'Java', 'C++'],
+  backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'REST APIs'],
+  databases: ['PostgreSQL', 'SQL Server'],
+  architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],
+  frontend: ['React', 'Vite', 'MUI', 'Tailwind CSS', 'HTML', 'CSS'],
   ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM'],
-  cloudAndTools: ['SQL Server', 'Git', 'GitHub', 'Postman', 'Google Cloud Run', 'Google Cloud Storage', 'Azure', 'Render', 'MonsterASP'],
-  spoken: ['Arabic (native)', 'English (professional)'],
+  cloudAndTools: ['Git', 'GitHub Actions (CI/CD)', 'Azure App Service', 'Google Cloud Run', 'Docker', 'Serilog', 'Postman'],
+  domain: ['Data governance', 'NDMO', 'NDI', 'PDPL'],
+  spoken: ['Arabic (native)', 'English (professional working proficiency)'],
 }
 
 export const timeline = [
   {
-    hash: 'b0j2026',
+    hash: 'dst1126',
     ref: 'HEAD -> career',
+    date: 'Nov 2026 – Present',
+    title: 'Software Engineer · DStation',
+    place: 'Riyadh, Saudi Arabia',
+    points: [
+      'Building and testing Django REST Framework endpoints test-first (TDD) within DDD-structured modules.',
+      'Contributing to a data governance and compliance product aligned with NDMO, NDI and PDPL.',
+      'Validating features against business requirements and filing reproducible defect reports.',
+    ],
+  },
+  {
+    hash: 'b0j2026',
+    ref: 'internship',
     date: 'Jul 2026 – Sep 2026',
     title: 'IT Department Intern · Bank of Jordan',
     place: 'Ramallah, Palestine',
@@ -187,6 +213,8 @@ export const timeline = [
 ]
 
 export const certifications = [
+  { name: 'Personal Data Protection', by: 'SDAIA AthkaX · 14 hours', year: '2026' },
+  { name: 'Introduction to Data in Microsoft Azure', by: 'SDAIA AthkaX · 8 hours', year: '2026' },
   { name: 'Back-End Development with ASP.NET', by: 'Knowledge Academy · 100 hours', year: '2025' },
   { name: 'Front End Development Program', by: '100 hours', year: '2024' },
   { name: 'Programming for Data Science with Python', by: 'Udacity Nanodegree', year: '2024' },

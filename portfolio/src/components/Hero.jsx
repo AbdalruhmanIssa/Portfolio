@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Download, FolderOpen, Mail } from 'lucide-react'
 import { profile } from '../data'
-import { CmdLink, CodeforcesIcon, GithubIcon, LinkedinIcon, Window } from './ui'
+import { CmdLink, GithubIcon, LinkedinIcon, Window } from './ui'
 
 const LOGO = [
   ' █████╗ ██╗',
@@ -12,14 +12,7 @@ const LOGO = [
   '╚═╝  ╚═╝╚═╝',
 ]
 
-const facts = [
-  ['role', 'Software Engineer'],
-  ['focus', '.NET backend · full stack'],
-  ['stack', 'C#, ASP.NET Core, EF Core, SQL Server'],
-  ['also', 'React, Python/FastAPI, TensorFlow'],
-  ['location', profile.location],
-  ['status', profile.status],
-]
+const facts = profile.facts
 
 const commands = ['whoami', 'cat role.txt', 'neofetch']
 
@@ -124,9 +117,6 @@ export default function Hero() {
         </CmdLink>
         <CmdLink href={profile.links.linkedin}>
           <LinkedinIcon className="size-4" /> linkedin
-        </CmdLink>
-        <CmdLink href={profile.links.codeforces}>
-          <CodeforcesIcon className="size-4" /> codeforces
         </CmdLink>
         <CmdLink href={`mailto:${profile.email}`}>
           <Mail className="size-4" /> email

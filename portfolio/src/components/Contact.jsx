@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy, Download, Mail } from 'lucide-react'
 import { profile } from '../data'
-import { CmdLink, CodeforcesIcon, GithubIcon, LinkedinIcon, Reveal, SectionHeader, Window } from './ui'
+import { CmdLink, GithubIcon, LinkedinIcon, Reveal, SectionHeader, Window } from './ui'
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
@@ -55,9 +55,6 @@ export default function Contact() {
               </CmdLink>
               <CmdLink href={profile.links.github}>
                 <GithubIcon className="size-4" /> github
-              </CmdLink>
-              <CmdLink href={profile.links.codeforces}>
-                <CodeforcesIcon className="size-4" /> codeforces
               </CmdLink>
               <CmdLink href={profile.cv} download>
                 <Download className="size-4" /> cv.pdf

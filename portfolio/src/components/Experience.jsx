@@ -51,6 +51,20 @@ export default function Experience() {
                     <p className="text-sm font-medium text-fg">{c.name}</p>
                     <p className="font-mono text-xs text-faint">
                       {c.by} · {c.year}
+                      {c.href && (
+                        <>
+                          {' · '}
+                          <a
+                            href={c.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-green hover:underline"
+                            aria-label={`Verify ${c.name} certificate`}
+                          >
+                            verify ↗
+                          </a>
+                        </>
+                      )}
                     </p>
                   </div>
                 </li>

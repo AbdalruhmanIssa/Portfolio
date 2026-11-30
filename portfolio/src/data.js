@@ -213,6 +213,18 @@ export const timeline = [
 ]
 
 export const certifications = [
+  {
+    name: 'Operationalizing Generative AI Applications',
+    by: 'SDAIA AthkaX × Microsoft · 6 hours',
+    year: '2026',
+    href: 'https://athkax.sdaia.gov.sa/certificate-verification?type=Course&id=621&certificate=SC26-002ZS',
+  },
+  {
+    name: 'Introduction to AI Applications and Agents on Microsoft Azure',
+    by: 'SDAIA AthkaX × Microsoft · 6 hours',
+    year: '2026',
+    href: 'https://athkax.sdaia.gov.sa/certificate-verification?type=Course&id=619&certificate=SC26-002ZN',
+  },
   { name: 'Personal Data Protection', by: 'SDAIA AthkaX · 14 hours', year: '2026' },
   { name: 'Introduction to Data in Microsoft Azure', by: 'SDAIA AthkaX · 8 hours', year: '2026' },
   { name: 'Back-End Development with ASP.NET', by: 'Knowledge Academy · 100 hours', year: '2025' },

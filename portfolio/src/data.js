@@ -104,6 +104,41 @@ export const featured = [
   },
 ]
 
+// "currently building" section. Keep it to 1–3 items, bump `updated` when you edit,
+// and move an item into `projects` once it's done.
+export const wip = {
+  updated: 'Dec 3, 2026',
+  items: [
+    {
+      name: 'RKO-Store',
+      tagline: 'E-commerce REST API in Django, test-first',
+      started: 'Dec 1, 2026',
+      summary:
+        'A Django REST Framework rebuild of my ASP.NET Core project AY Shop. I use the C# version as the spec and rebuild it one feature at a time the way my team at DStation works: tests first with pytest, one app per domain, and business rules in services.py so views and serializers stay thin.',
+      points: [
+        'Custom User with Customer / Admin / SuperAdmin roles, and an abstract BaseModel with status, timestamps and an .active() queryset.',
+        'Category and Brand APIs: customer endpoints are read-only and hide inactive items (404); admin endpoints add CRUD and a toggle-status action behind an IsAdminRole permission.',
+        'Brand image upload that deletes the old file from storage when the image is replaced or the brand is deleted.',
+        '56 pytest tests so far, written before the code, covering the 403 and 404 cases as well as the happy paths.',
+      ],
+      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'pytest', 'TDD', 'DDD'],
+      // done: finished · now: in progress · next: not started
+      roadmap: [
+        ['Project skeleton', 'done'],
+        ['Catalog: categories, brands, products', 'now'],
+        ['Auth: JWT, roles, password reset', 'next'],
+        ['Cart', 'next'],
+        ['Orders + Stripe checkout', 'next'],
+        ['Background jobs with Celery', 'next'],
+        ['Reviews', 'next'],
+        ['User management', 'next'],
+        ['Polish: Swagger, CI, 80% coverage', 'next'],
+      ],
+      links: [{ label: 'code', href: `${GH}/RKO-Store` }],
+    },
+  ],
+}
+
 export const projects = [
   {
     name: 'Silverhand',

@@ -5,6 +5,7 @@ import { GithubIcon } from './ui'
 const tabs = [
   { id: 'home', label: '~/home' },
   { id: 'projects', label: 'projects/' },
+  { id: 'wip', label: 'wip/' },
   { id: 'skills', label: 'skills.json' },
   { id: 'experience', label: 'experience.log' },
   { id: 'contact', label: 'contact.sh' },

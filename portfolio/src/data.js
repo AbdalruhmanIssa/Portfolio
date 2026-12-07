@@ -116,19 +116,19 @@ export const wip = {
       summary:
         'A Django REST Framework rebuild of my ASP.NET Core project AY Shop. I use the C# version as the spec and rebuild it one feature at a time the way my team at DStation works: tests first with pytest, one app per domain, and business rules in services.py so views and serializers stay thin.',
       points: [
-        'Catalog done: Category, Brand and Product APIs. Customers get read-only endpoints that hide inactive items; admins get CRUD and a shared toggle-status action behind an IsAdminRole permission.',
-        'Product list with search, category / brand / price filters, ordering and pagination (django-filter). Fixed an N+1 with select_related and prefetch_related (10 queries down to 2) and pinned it with query-count tests.',
-        'Money rules enforced twice: serializer validators for clean 400 errors and Postgres CHECK constraints so bad data cannot get in. Deleting a category that still has products returns 400 instead of cascading.',
-        'Main and extra product images upload in one request; replaced or deleted images are removed from storage too.',
-        '150 pytest tests, written before the code, covering 403 / 404 cases, rollbacks and query counts as well as the happy paths.',
+        'Auth done: email login with JWT access and refresh tokens, customer registration with Django\'s password validators, a /me profile endpoint, and IsCustomer / IsAdminRole permissions. Blocked users are rejected at login and refresh.',
+        'Password reset by email with a one-time link that expires in 15 minutes. The forgot-password endpoint always answers the same way, so it can\'t be used to find out which emails are registered.',
+        'Catalog done: Category, Brand and Product APIs, read-only for customers and full CRUD for admins. The product list has search, filters, ordering and pagination; an N+1 fix cut it from 10 queries to 2, pinned by query-count tests.',
+        'Price rules checked twice: serializer validators for clean 400 errors and Postgres CHECK constraints so bad data cannot get in. Product images clean up their files when replaced or deleted.',
+        '254 pytest tests, written before the code, covering 401 / 403 / 404 cases, expired links, rollbacks and query counts as well as the happy paths.',
       ],
-      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'django-filter', 'pytest', 'TDD', 'DDD'],
+      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'django-filter', 'pytest', 'TDD', 'DDD'],
       // done: finished · now: in progress · next: not started
       roadmap: [
         ['Project skeleton', 'done'],
         ['Catalog: categories, brands, products', 'done'],
-        ['Auth: JWT, roles, password reset', 'now'],
-        ['Cart', 'next'],
+        ['Auth: JWT, roles, password reset', 'done'],
+        ['Cart', 'now'],
         ['Orders + Stripe checkout', 'next'],
         ['Background jobs with Celery', 'next'],
         ['Reviews', 'next'],

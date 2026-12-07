@@ -107,7 +107,7 @@ export const featured = [
 // "currently building" section. Keep it to 1–3 items, bump `updated` when you edit,
 // and move an item into `projects` once it's done.
 export const wip = {
-  updated: 'Dec 3, 2026',
+  updated: 'Dec 7, 2026',
   items: [
     {
       name: 'RKO-Store',
@@ -116,17 +116,18 @@ export const wip = {
       summary:
         'A Django REST Framework rebuild of my ASP.NET Core project AY Shop. I use the C# version as the spec and rebuild it one feature at a time the way my team at DStation works: tests first with pytest, one app per domain, and business rules in services.py so views and serializers stay thin.',
       points: [
-        'Custom User with Customer / Admin / SuperAdmin roles, and an abstract BaseModel with status, timestamps and an .active() queryset.',
-        'Category and Brand APIs: customer endpoints are read-only and hide inactive items (404); admin endpoints add CRUD and a toggle-status action behind an IsAdminRole permission.',
-        'Brand image upload that deletes the old file from storage when the image is replaced or the brand is deleted.',
-        '56 pytest tests so far, written before the code, covering the 403 and 404 cases as well as the happy paths.',
+        'Catalog done: Category, Brand and Product APIs. Customers get read-only endpoints that hide inactive items; admins get CRUD and a shared toggle-status action behind an IsAdminRole permission.',
+        'Product list with search, category / brand / price filters, ordering and pagination (django-filter). Fixed an N+1 with select_related and prefetch_related (10 queries down to 2) and pinned it with query-count tests.',
+        'Money rules enforced twice: serializer validators for clean 400 errors and Postgres CHECK constraints so bad data cannot get in. Deleting a category that still has products returns 400 instead of cascading.',
+        'Main and extra product images upload in one request; replaced or deleted images are removed from storage too.',
+        '150 pytest tests, written before the code, covering 403 / 404 cases, rollbacks and query counts as well as the happy paths.',
       ],
-      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'pytest', 'TDD', 'DDD'],
+      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'django-filter', 'pytest', 'TDD', 'DDD'],
       // done: finished · now: in progress · next: not started
       roadmap: [
         ['Project skeleton', 'done'],
-        ['Catalog: categories, brands, products', 'now'],
-        ['Auth: JWT, roles, password reset', 'next'],
+        ['Catalog: categories, brands, products', 'done'],
+        ['Auth: JWT, roles, password reset', 'now'],
         ['Cart', 'next'],
         ['Orders + Stripe checkout', 'next'],
         ['Background jobs with Celery', 'next'],

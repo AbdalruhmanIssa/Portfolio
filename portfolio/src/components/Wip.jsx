@@ -21,8 +21,8 @@ function Running() {
 }
 
 function Roadmap({ steps }) {
-  // a half-done step counts as half
-  const score = steps.reduce((n, [, s]) => n + (s === 'done' ? 1 : s === 'now' ? 0.5 : 0), 0)
+  // only finished phases count toward the bar
+  const score = steps.filter(([, s]) => s === 'done').length
   const pct = Math.round((score / steps.length) * 100)
   const filled = Math.round((pct / 100) * 20)
 

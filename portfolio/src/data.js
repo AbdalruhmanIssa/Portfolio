@@ -118,11 +118,10 @@ export const wip = {
       points: [
         'Cart done: add, list, change and remove lines, plus clear. You can\'t add more than is in stock, and a double-click can\'t add an item twice because the count goes up in SQL with F(). Line totals and the cart total are worked out in Postgres, 2 queries however big the cart is.',
         'Each customer only ever sees their own cart: another user\'s line returns 404, not 403, so its id isn\'t confirmed. Hidden or inactive products drop out of the cart and the total.',
-        'File storage: product and brand images go to Garage, a self-hosted S3-compatible object store I run in Docker, through django-storages and boto3. The bucket is private, so images are only reachable through presigned URLs that expire after 15 minutes, and uploads never overwrite each other. The same code works with AWS S3, and one .env setting switches back to local disk.',
-        'Email sender: password reset emails go out through Gmail SMTP over TLS, with the login kept in .env. Without it, emails print to the terminal, so development never sends real mail. Reset links are one-time and expire in 15 minutes, and the forgot-password endpoint answers the same for every email, so it can\'t reveal who is registered.',
-        'Auth done: email login with JWT access and refresh tokens, registration with Django\'s password validators, a /me endpoint, and IsCustomer / IsAdminRole permissions. Blocked users are rejected at login and refresh.',
+        'Images stored in Garage (S3-compatible, running in Docker) with a private bucket and presigned URLs that expire. The same code works on AWS S3.',
+        'Auth done: email login with JWT access and refresh tokens, registration, a /me endpoint, IsCustomer / IsAdminRole permissions, and password reset by email (SMTP) with a one-time link that expires in 15 minutes.',
         'Catalog done: Category, Brand and Product APIs with search, filters, ordering and pagination; an N+1 fix cut the product list from 10 queries to 2. Price rules checked by serializers and Postgres CHECK constraints.',
-        '344 pytest tests, written before the code, covering 401 / 403 / 404 cases, stock limits, rounding, expired links and query counts. Tests never touch Garage or send email: uploads go to a temp folder, and one optional integration test runs only when Garage is up.',
+        '344 pytest tests, written before the code, covering 401 / 403 / 404 cases, stock limits, rounding, expired links and query counts. Tests never touch Garage or send real email.',
       ],
       stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'django-filter', 'S3 / Garage', 'django-storages', 'SMTP', 'Docker', 'pytest', 'TDD', 'DDD'],
       // done: finished · now: in progress · next: not started

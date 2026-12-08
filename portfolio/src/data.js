@@ -107,7 +107,7 @@ export const featured = [
 // "currently building" section. Keep it to 1–3 items, bump `updated` when you edit,
 // and move an item into `projects` once it's done.
 export const wip = {
-  updated: 'Dec 7, 2026',
+  updated: 'Dec 8, 2026',
   items: [
     {
       name: 'RKO-Store',
@@ -116,20 +116,21 @@ export const wip = {
       summary:
         'A Django REST Framework rebuild of my ASP.NET Core project AY Shop. I use the C# version as the spec and rebuild it one feature at a time the way my team at DStation works: tests first with pytest, one app per domain, and business rules in services.py so views and serializers stay thin.',
       points: [
-        'Auth done: email login with JWT access and refresh tokens, customer registration with Django\'s password validators, a /me profile endpoint, and IsCustomer / IsAdminRole permissions. Blocked users are rejected at login and refresh.',
-        'Password reset by email with a one-time link that expires in 15 minutes. The forgot-password endpoint always answers the same way, so it can\'t be used to find out which emails are registered.',
-        'Catalog done: Category, Brand and Product APIs, read-only for customers and full CRUD for admins. The product list has search, filters, ordering and pagination; an N+1 fix cut it from 10 queries to 2, pinned by query-count tests.',
-        'Price rules checked twice: serializer validators for clean 400 errors and Postgres CHECK constraints so bad data cannot get in. Product images clean up their files when replaced or deleted.',
-        '254 pytest tests, written before the code, covering 401 / 403 / 404 cases, expired links, rollbacks and query counts as well as the happy paths.',
+        'Cart done: add, list, change and remove lines, plus clear. You can\'t add more than is in stock, and a double-click can\'t add an item twice because the count goes up in SQL with F(). Line totals and the cart total are worked out in Postgres, 2 queries however big the cart is.',
+        'Each customer only ever sees their own cart: another user\'s line returns 404, not 403, so its id isn\'t confirmed. Hidden or inactive products drop out of the cart and the total.',
+        'Images stored in Garage, a self-hosted S3-compatible object store running in Docker, through django-storages. The bucket is private and files are served by presigned URLs that expire. The same code works with AWS S3, and it falls back to local disk when Garage isn\'t configured.',
+        'Auth done: email login with JWT access and refresh tokens, registration, a /me endpoint, IsCustomer / IsAdminRole permissions, and password reset by a one-time link that expires in 15 minutes.',
+        'Catalog done: Category, Brand and Product APIs with search, filters, ordering and pagination; an N+1 fix cut the product list from 10 queries to 2. Price rules checked by serializers and Postgres CHECK constraints.',
+        '344 pytest tests, written before the code, covering 401 / 403 / 404 cases, stock limits, rounding, expired links and query counts as well as the happy paths.',
       ],
-      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'django-filter', 'pytest', 'TDD', 'DDD'],
+      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'django-filter', 'S3 / Garage', 'Docker', 'pytest', 'TDD', 'DDD'],
       // done: finished · now: in progress · next: not started
       roadmap: [
         ['Project skeleton', 'done'],
         ['Catalog: categories, brands, products', 'done'],
         ['Auth: JWT, roles, password reset', 'done'],
-        ['Cart', 'now'],
-        ['Orders + Stripe checkout', 'next'],
+        ['Cart', 'done'],
+        ['Orders + Stripe checkout', 'now'],
         ['Background jobs with Celery', 'next'],
         ['Reviews', 'next'],
         ['User management', 'next'],

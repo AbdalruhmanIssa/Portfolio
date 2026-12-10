@@ -107,7 +107,7 @@ export const featured = [
 // "currently building" section. Keep it to 1–3 items, bump `updated` when you edit,
 // and move an item into `projects` once it's done.
 export const wip = {
-  updated: 'Dec 8, 2026',
+  updated: 'Dec 10, 2026',
   items: [
     {
       name: 'RKO-Store',
@@ -116,27 +116,33 @@ export const wip = {
       summary:
         'A Django REST Framework rebuild of my ASP.NET Core project AY Shop. I use the C# version as the spec and rebuild it one feature at a time the way my team at DStation works: tests first with pytest, one app per domain, and business rules in services.py so views and serializers stay thin.',
       points: [
-        'Cart done: add, list, change and remove lines, plus clear. You can\'t add more than is in stock, and a double-click can\'t add an item twice because the count goes up in SQL with F(). Line totals and the cart total are worked out in Postgres, 2 queries however big the cart is.',
-        'Each customer only ever sees their own cart: another user\'s line returns 404, not 403, so its id isn\'t confirmed. Hidden or inactive products drop out of the cart and the total.',
-        'Images stored in Garage (S3-compatible, running in Docker) with a private bucket and presigned URLs that expire. The same code works on AWS S3.',
-        'Auth done: email login with JWT access and refresh tokens, registration, a /me endpoint, IsCustomer / IsAdminRole permissions, and password reset by email (SMTP) with a one-time link that expires in 15 minutes.',
-        'Catalog done: Category, Brand and Product APIs with search, filters, ordering and pagination; an N+1 fix cut the product list from 10 queries to 2. Price rules checked by serializers and Postgres CHECK constraints.',
-        '344 pytest tests, written before the code, covering 401 / 403 / 404 cases, stock limits, rounding, expired links and query counts. Tests never touch Garage or send real email.',
+        'Orders done: checkout turns the cart into an order in one transaction: prices are copied onto the order, stock goes down and the cart is emptied, or nothing is saved. Cash on delivery for now. Orders move pending → approved → shipped → delivered, and canceling puts the stock back.',
+        'Checkout is safe under load: product rows are locked with select_for_update(), always in the same order so two checkouts can\'t deadlock. A threaded test has two customers race for the last item; exactly one wins and the other gets a clean 400. Another test breaks the last step on purpose and checks the order, stock and cart are all unchanged.',
+        'Background jobs: Celery with a Redis broker. The order confirmation email is queued with transaction.on_commit, so a worker never looks for an order that could still roll back, and it retries with backoff if the mail server is down.',
+        'Sales report for any date range as JSON, PDF (ReportLab) or Word (python-docx): totals, orders by status and sales per product, built with Postgres aggregates.',
+        'API docs with drf-spectacular: Swagger UI and ReDoc, plus a published docs site. The OpenAPI schema is generated and validated in the test suite with zero warnings.',
+        'Earlier phases: JWT auth with roles and password reset by email; catalog with search, filters and pagination (an N+1 fix cut the product list from 10 queries to 2); a cart that never oversells; images in Garage, a private S3-compatible bucket with expiring presigned URLs.',
+        '560 pytest tests, written before the code, covering 401 / 403 / 404 cases, stock limits, races, rollbacks and query counts. They never touch Redis, Garage or a real mail server.',
       ],
-      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'django-filter', 'S3 / Garage', 'django-storages', 'SMTP', 'Docker', 'pytest', 'TDD', 'DDD'],
+      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'Celery', 'Redis', 'drf-spectacular', 'ReportLab', 'python-docx', 'S3 / Garage', 'Docker', 'pytest', 'TDD', 'DDD'],
       // done: finished · now: in progress · next: not started
       roadmap: [
         ['Project skeleton', 'done'],
         ['Catalog: categories, brands, products', 'done'],
         ['Auth: JWT, roles, password reset', 'done'],
         ['Cart', 'done'],
-        ['Orders + Stripe checkout', 'now'],
-        ['Background jobs with Celery', 'next'],
+        ['Orders with cash on delivery', 'done'],
+        ['Sales reports: JSON, PDF, Word', 'done'],
+        ['Swagger / OpenAPI docs', 'done'],
+        ['S3 file storage (Garage)', 'done'],
+        ['Celery: order emails, stale-order cleanup', 'now'],
         ['Reviews', 'next'],
         ['User management', 'next'],
-        ['Polish: Swagger, CI, 80% coverage', 'next'],
       ],
-      links: [{ label: 'code', href: `${GH}/RKO-Store` }],
+      links: [
+        { label: 'code', href: `${GH}/RKO-Store` },
+        { label: 'api docs', href: 'https://rko-store-api.docs.buildwithfern.com/rko-store-api' },
+      ],
     },
   ],
 }
@@ -171,7 +177,7 @@ export const projects = [
       ['└── AYShop.DAL', 'data · DTOs · models · repositories'],
     ],
     images: [{ src: img('other/ayshop-tree.png'), alt: 'AY Shop BLL/DAL/PL solution structure', tree: true }],
-    links: [{ label: 'code', href: `${GH}/AYShop` }],
+    links: [{ label: 'code', href: `${GH}/AY_Shop` }],
   },
   {
     name: 'Ecoms',
@@ -204,9 +210,9 @@ export const projects = [
 
 export const skills = {
   languages: ['Python', 'C#', 'SQL', 'JavaScript', 'Java', 'C++'],
-  backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'REST APIs'],
-  databases: ['PostgreSQL', 'SQL Server'],
-  architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],
+  backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'Celery', 'REST APIs'],
+  databases: ['PostgreSQL', 'SQL Server', 'Redis'],
+  architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'pytest', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],
   frontend: ['React', 'Vite', 'MUI', 'Tailwind CSS', 'HTML', 'CSS'],
   ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM'],
   cloudAndTools: ['Git', 'GitHub Actions (CI/CD)', 'Azure App Service', 'Google Cloud Run', 'Docker', 'Serilog', 'Postman'],

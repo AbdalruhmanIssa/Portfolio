@@ -177,7 +177,7 @@ export const projects = [
       ['└── AYShop.DAL', 'data · DTOs · models · repositories'],
     ],
     images: [{ src: img('other/ayshop-tree.png'), alt: 'AY Shop BLL/DAL/PL solution structure', tree: true }],
-    links: [{ label: 'code', href: `${GH}/AYShop` }],
+    links: [{ label: 'code', href: `${GH}/AY_Shop` }],
   },
   {
     name: 'Ecoms',

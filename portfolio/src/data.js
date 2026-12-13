@@ -107,7 +107,7 @@ export const featured = [
 // "currently building" section. Keep it to 1–3 items, bump `updated` when you edit,
 // and move an item into `projects` once it's done.
 export const wip = {
-  updated: 'Dec 10, 2026',
+  updated: 'Dec 13, 2026',
   items: [
     {
       name: 'RKO-Store',
@@ -121,11 +121,12 @@ export const wip = {
         'Background jobs: Celery with a Redis broker. The order confirmation email is queued with transaction.on_commit, so a worker never looks for an order that could still roll back, and it retries with backoff if the mail server is down.',
         'Scheduled jobs with Celery Beat: every hour, orders left pending for 24 hours are canceled and their stock goes back; every Monday the admins get last week\'s sales report by email as PDF and Word. The cancel job goes through the same locked service as a customer, so an order an admin approves at that moment is skipped and running it twice changes nothing.',
         'Sales report for any date range as JSON, PDF (ReportLab) or Word (python-docx): totals, orders by status and sales per product, built with Postgres aggregates.',
+        'Document text extraction: an admin uploads a PDF or Word file and gets its text back as JSON, with nothing saved. Each PDF page is read from its text layer first, and only scanned pages go through OCR (Tesseract), up to 5 per file. Files are checked by their first bytes, not their name; damaged or password-protected files get a clean 400, and a .docx that would unzip past 50 MB is refused, which stops zip bombs.',
         'API docs with drf-spectacular: Swagger UI and ReDoc, plus a published docs site. The OpenAPI schema is generated and validated in the test suite with zero warnings.',
         'Earlier phases: JWT auth with roles and password reset by email; catalog with search, filters and pagination (an N+1 fix cut the product list from 10 queries to 2); a cart that never oversells; images in Garage, a private S3-compatible bucket with expiring presigned URLs.',
-        '591 pytest tests covering 99% of the app code: 401 / 403 / 404 cases, stock limits, races, rollbacks, scheduled jobs and query counts. They never touch Redis, Garage or a real mail server.',
+        '629 pytest tests covering 99% of the app code: 401 / 403 / 404 cases, stock limits, races, rollbacks, scheduled jobs, bad uploads and query counts. They never touch Redis, Garage or a real mail server, and OCR tests use a fake unless Tesseract is installed.',
       ],
-      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'Celery', 'Celery Beat', 'Redis', 'drf-spectacular', 'ReportLab', 'python-docx', 'S3 / Garage', 'Docker', 'pytest', 'TDD', 'DDD'],
+      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'Celery', 'Celery Beat', 'Redis', 'drf-spectacular', 'ReportLab', 'python-docx', 'pypdf', 'Tesseract OCR', 'S3 / Garage', 'Docker', 'pytest', 'TDD', 'DDD'],
       // done: finished · now: in progress · next: not started
       roadmap: [
         ['Project skeleton', 'done'],
@@ -137,6 +138,7 @@ export const wip = {
         ['Swagger / OpenAPI docs', 'done'],
         ['S3 file storage (Garage)', 'done'],
         ['Celery: order emails, stale-order cancel, weekly report', 'done'],
+        ['Text extraction from PDF / Word, OCR for scans', 'done'],
         ['Reviews', 'next'],
         ['User management', 'next'],
       ],
@@ -215,7 +217,7 @@ export const skills = {
   databases: ['PostgreSQL', 'SQL Server', 'Redis'],
   architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'pytest', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],
   frontend: ['React', 'Vite', 'MUI', 'Tailwind CSS', 'HTML', 'CSS'],
-  ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM'],
+  ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM', 'Tesseract OCR'],
   cloudAndTools: ['Git', 'GitHub Actions (CI/CD)', 'Azure App Service', 'Google Cloud Run', 'Docker', 'Serilog', 'Postman'],
   domain: ['Data governance', 'NDMO', 'NDI', 'PDPL'],
   spoken: ['Arabic (native)', 'English (professional working proficiency)'],

@@ -55,6 +55,8 @@ function Roadmap({ steps }) {
 }
 
 export default function Wip() {
+  if (wip.items.length === 0) return null
+
   return (
     <section id="wip" className="mx-auto max-w-6xl px-4 py-20">
       <SectionHeader command="ps aux | grep wip" title="Currently building" />

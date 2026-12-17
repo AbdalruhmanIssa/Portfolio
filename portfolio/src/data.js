@@ -6,19 +6,19 @@ const img = (path) => `${import.meta.env.BASE_URL}images/${path}`
 export const profile = {
   name: 'Abdulrahman Issa',
   handle: 'abdulrahman',
-  role: 'Software Engineer · Python/Django · .NET · Full Stack',
+  role: 'Software Engineer · Backend & AI Integration · Full Stack',
   location: 'Riyadh, Saudi Arabia · Transferable Iqama',
   status: 'Software Engineer at DStation, always happy to connect',
   summary:
-    'Software Engineer at DStation, building enterprise data governance and compliance software with Python, Django and Django REST Framework, test-first (TDD) and domain-driven (DDD). Background in .NET and full-stack development: C#, ASP.NET Core, EF Core, SQL Server/PostgreSQL and React, with automated testing, CI/CD and cloud deployments on Azure and Google Cloud.',
+    'Software Engineer at DStation, building RESTful APIs for data governance and compliance products with Python, Django and Django REST Framework, test-first (TDD) and domain-driven (DDD). I build full web applications with React on the front end and Django or ASP.NET Core on the back end: transactional systems, role-based dashboards, automated tests, CI/CD and cloud deployments, plus AI-integrated services with TensorFlow and LLMs.',
   // the neofetch block in the hero
   facts: [
     ['role', 'Software Engineer @ DStation'],
-    ['focus', 'Python/Django · .NET · full stack'],
+    ['focus', 'Backend · AI integration · full stack'],
     ['now', 'Python, Django, DRF · TDD + DDD'],
     ['stack', 'C#, ASP.NET Core, EF Core, React'],
-    ['data', 'PostgreSQL, SQL Server'],
-    ['domain', 'Data governance · NDMO, NDI, PDPL'],
+    ['data', 'PostgreSQL, SQL Server, Redis'],
+    ['domain', 'Data governance · NDI, PDPL, NCA'],
     ['location', 'Riyadh, Saudi Arabia'],
   ],
   email: 'abdalruhman.issa04@gmail.com',
@@ -36,18 +36,18 @@ export const featured = [
     tagline: 'AI brain-tumor MRI training platform',
     period: 'Feb 2026 – May 2026 · maintained since',
     context: 'Graduation project, PTUK · Team of 3',
-    role: 'My role: .NET backend + Python/TensorFlow AI inference service',
+    role: 'My role: .NET backend, model training and the AI service',
     summary:
-      'A training platform for radiology students: upload an MRI, get an explainable AI prediction with a Grad-CAM heatmap, write a diagnostic report and receive supervisor feedback in real time. I have kept hardening it after graduation with tests, CI/CD, security fixes and observability.',
+      'A training platform for radiology students: upload an MRI, get an explainable AI prediction with a Grad-CAM heatmap and a plain-language explanation, write a diagnostic report and receive supervisor feedback in real time. I have kept extending it after graduation with tests, CI/CD, security fixes, observability and LLM explanations.',
     highlights: [
       'Built a 3-tier ASP.NET Core API with four roles (SuperAdmin, Admin, Supervisor, Student); service-layer rules enforce the case lifecycle (upload → prediction → report → review), and every prediction goes through the backend, which stores the result.',
-      'Built the FastAPI + TensorFlow inference service (EfficientNet-B1 with Grad-CAM) on Google Cloud Run; it validates that an upload is really a brain MRI and rejects anything else.',
+      'Trained a 4-class EfficientNet-B1 MRI classifier (95% test accuracy) with Grad-CAM, served by a FastAPI + TensorFlow service on Google Cloud Run that rejects anything that is not a brain MRI.',
+      'Added plain-language case explanations through any OpenAI-compatible server (vLLM, Ollama): the confidence note is written in code, the LLM writes only the summary, every answer is checked against the prediction, and a safe template takes over if it fails.',
       'Wrote 263 unit tests (xUnit, Moq, FluentAssertions) and set up GitHub Actions CI, a gated deploy to Azure App Service with a post-deploy health check, and gitleaks secret scanning.',
       'Secured the API with JWT in HttpOnly cookies plus CSRF protection, case-ownership checks on MRI and heatmap images, and rate-limited password-reset codes; added Serilog structured logging and /health/live + /health/ready endpoints.',
       'Delivered SignalR real-time notifications, QuestPDF case reports and role-based dashboards.',
-      'In progress: a plain-language explanation endpoint for each prediction, with an optional LLM whose output is checked in code and falls back to a safe template.',
     ],
-    stack: ['ASP.NET Core', 'EF Core', 'SQL Server', 'Identity + JWT', 'SignalR', 'QuestPDF', 'Serilog', 'xUnit', 'GitHub Actions', 'Python', 'FastAPI', 'TensorFlow/Keras', 'OpenCV', 'Azure App Service', 'Cloud Run'],
+    stack: ['ASP.NET Core', 'EF Core', 'SQL Server', 'Identity + JWT', 'SignalR', 'QuestPDF', 'Serilog', 'xUnit', 'GitHub Actions', 'Python', 'FastAPI', 'TensorFlow/Keras', 'OpenCV', 'LLM (vLLM / Ollama)', 'Azure App Service', 'Cloud Run'],
     architecture: [
       { label: 'React SPA', note: 'teammates', mine: false },
       { label: 'ASP.NET Core API', note: 'Azure App Service · SignalR', mine: true },
@@ -86,9 +86,11 @@ export const featured = [
       'Business rules enforced in the service layer and backed by the database: 12-hour daily cap, one entry per project per day, no future dates.',
       'Concurrency-safe: SERIALIZABLE transactions for cross-row checks and a RowVersion token (PostgreSQL xmin) so two reviewers can never approve the same entry.',
       'Budget health from approved hours, period balances, director portfolio and PDF export with QuestPDF.',
+      'React frontend: role-based dashboards with MUI X charts, approval queues with bulk approve and budget impact, project reports and PDF downloads.',
+      'Server state with TanStack Query, the JWT session in Zustand, and forms with React Hook Form + Yup.',
       'Unit tests (xUnit, Moq, FluentAssertions) plus integration tests on a real PostgreSQL database, including race conditions.',
     ],
-    stack: ['.NET 10', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Identity + JWT', 'QuestPDF', 'xUnit', 'Docker', 'React 19', 'MUI', 'TanStack Query'],
+    stack: ['.NET 10', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Identity + JWT', 'QuestPDF', 'xUnit', 'Docker', 'React 19', 'MUI', 'TanStack Query', 'Zustand', 'React Hook Form', 'Yup'],
     gallery: [
       { src: img('timesheet/01-employee-dashboard.jpg'), name: 'employee.png', caption: 'Employee dashboard: daily cap, weekly hours, approvals waiting and rejected entries' },
       { src: img('timesheet/11-director-approvals-budget-impact.jpg'), name: 'approvals.png', caption: 'Director approvals: flags the entry that would push a project over budget' },
@@ -102,52 +104,42 @@ export const featured = [
       { label: 'web-app', href: `${GH}/TimeSheetWebApp` },
     ],
   },
+  {
+    id: 'rko-store',
+    name: 'RKO-Store',
+    tagline: 'E-commerce REST API in Django, test-first',
+    period: 'Dec 2026',
+    context: 'Personal project · Backend',
+    role: 'Built solo: Django REST Framework API, background jobs and CI',
+    summary:
+      'A Django REST Framework rebuild of my ASP.NET Core store AY Shop, made to learn Django the way my team at DStation works: tests first with pytest, one app per domain, and business rules in services so views and serializers stay thin. It covers JWT roles, catalog, cart, cash-on-delivery orders, reviews, user management and sales reports.',
+    highlights: [
+      'Checkout runs in one transaction: prices are copied onto the order, stock goes down and the cart is emptied, or nothing is saved. Product rows are locked with select_for_update() in a fixed order, and a threaded test has two customers race for the last item; exactly one wins.',
+      'Celery + Redis jobs: order emails queued with transaction.on_commit and retried with backoff; Celery Beat cancels orders left pending for 24 hours every hour and emails admins a weekly sales report as PDF and Word.',
+      'Sales reports for any date range as JSON, PDF (ReportLab) or Word (python-docx), built with PostgreSQL aggregates.',
+      'Document text extraction from uploaded PDF and Word files, with OCR (Tesseract) only for scanned pages; files are checked by their first bytes, and zip bombs and password-protected files get a clean 400.',
+      'Reviews only after delivery, with the average rate recalculated; user management with object-level permissions, so admins can only manage users below their own role.',
+      'About 740 pytest tests at 99% coverage, including races, rollbacks, query counts (no N+1) and a validated OpenAPI schema, run by GitHub Actions against PostgreSQL 16.',
+    ],
+    stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'Celery', 'Celery Beat', 'Redis', 'drf-spectacular', 'ReportLab', 'python-docx', 'Tesseract OCR', 'S3 storage', 'Docker', 'pytest', 'GitHub Actions'],
+    architecture: [
+      { label: 'DRF API', note: 'JWT · one app per domain', mine: true },
+      { label: 'PostgreSQL 16', note: 'row locks · aggregates', mine: true },
+      { label: 'Celery + Beat', note: 'Redis broker', mine: true },
+      { label: 'S3 / OCR', note: 'uploads · Tesseract', mine: true },
+    ],
+    links: [
+      { label: 'code', href: `${GH}/RKO-Store` },
+      { label: 'api-docs', href: 'https://rko-store-api.docs.buildwithfern.com/rko-store-api' },
+    ],
+  },
 ]
 
 // "currently building" section. Keep it to 1–3 items, bump `updated` when you edit,
-// and move an item into `projects` once it's done.
+// and move an item into `featured` or `projects` once it's done. Empty hides the section.
 export const wip = {
-  updated: 'Dec 13, 2026',
-  items: [
-    {
-      name: 'RKO-Store',
-      tagline: 'E-commerce REST API in Django, test-first',
-      started: 'Dec 1, 2026',
-      summary:
-        'A Django REST Framework rebuild of my ASP.NET Core project AY Shop. I use the C# version as the spec and rebuild it one feature at a time the way my team at DStation works: tests first with pytest, one app per domain, and business rules in services.py so views and serializers stay thin.',
-      points: [
-        'Orders done: checkout turns the cart into an order in one transaction: prices are copied onto the order, stock goes down and the cart is emptied, or nothing is saved. Cash on delivery for now. Orders move pending → approved → shipped → delivered, and canceling puts the stock back.',
-        'Checkout is safe under load: product rows are locked with select_for_update(), always in the same order so two checkouts can\'t deadlock. A threaded test has two customers race for the last item; exactly one wins and the other gets a clean 400. Another test breaks the last step on purpose and checks the order, stock and cart are all unchanged.',
-        'Background jobs: Celery with a Redis broker. The order confirmation email is queued with transaction.on_commit, so a worker never looks for an order that could still roll back, and it retries with backoff if the mail server is down.',
-        'Scheduled jobs with Celery Beat: every hour, orders left pending for 24 hours are canceled and their stock goes back; every Monday the admins get last week\'s sales report by email as PDF and Word. The cancel job goes through the same locked service as a customer, so an order an admin approves at that moment is skipped and running it twice changes nothing.',
-        'Sales report for any date range as JSON, PDF (ReportLab) or Word (python-docx): totals, orders by status and sales per product, built with Postgres aggregates.',
-        'Document text extraction: an admin uploads a PDF or Word file and gets its text back as JSON, with nothing saved. Each PDF page is read from its text layer first, and only scanned pages go through OCR (Tesseract), up to 5 per file. Files are checked by their first bytes, not their name; damaged or password-protected files get a clean 400, and a .docx that would unzip past 50 MB is refused, which stops zip bombs.',
-        'API docs with drf-spectacular: Swagger UI and ReDoc, plus a published docs site. The OpenAPI schema is generated and validated in the test suite with zero warnings.',
-        'Earlier phases: JWT auth with roles and password reset by email; catalog with search, filters and pagination (an N+1 fix cut the product list from 10 queries to 2); a cart that never oversells; images in Garage, a private S3-compatible bucket with expiring presigned URLs.',
-        '629 pytest tests covering 99% of the app code: 401 / 403 / 404 cases, stock limits, races, rollbacks, scheduled jobs, bad uploads and query counts. They never touch Redis, Garage or a real mail server, and OCR tests use a fake unless Tesseract is installed.',
-      ],
-      stack: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'JWT', 'Celery', 'Celery Beat', 'Redis', 'drf-spectacular', 'ReportLab', 'python-docx', 'pypdf', 'Tesseract OCR', 'S3 / Garage', 'Docker', 'pytest', 'TDD', 'DDD'],
-      // done: finished · now: in progress · next: not started
-      roadmap: [
-        ['Project skeleton', 'done'],
-        ['Catalog: categories, brands, products', 'done'],
-        ['Auth: JWT, roles, password reset', 'done'],
-        ['Cart', 'done'],
-        ['Orders with cash on delivery', 'done'],
-        ['Sales reports: JSON, PDF, Word', 'done'],
-        ['Swagger / OpenAPI docs', 'done'],
-        ['S3 file storage (Garage)', 'done'],
-        ['Celery: order emails, stale-order cancel, weekly report', 'done'],
-        ['Text extraction from PDF / Word, OCR for scans', 'done'],
-        ['Reviews', 'next'],
-        ['User management', 'next'],
-      ],
-      links: [
-        { label: 'code', href: `${GH}/RKO-Store` },
-        { label: 'api docs', href: 'https://rko-store-api.docs.buildwithfern.com/rko-store-api' },
-      ],
-    },
-  ],
+  updated: 'Dec 17, 2026',
+  items: [],
 }
 
 export const projects = [
@@ -212,15 +204,15 @@ export const projects = [
 ]
 
 export const skills = {
-  languages: ['Python', 'C#', 'SQL', 'JavaScript', 'Java', 'C++'],
+  languages: ['Python', 'C#', 'SQL', 'JavaScript'],
   backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'Celery', 'REST APIs'],
   databases: ['PostgreSQL', 'SQL Server', 'Redis'],
   architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'pytest', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],
-  frontend: ['React', 'Vite', 'MUI', 'Tailwind CSS', 'HTML', 'CSS'],
-  ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM', 'Tesseract OCR'],
-  cloudAndTools: ['Git', 'GitHub Actions (CI/CD)', 'Azure App Service', 'Google Cloud Run', 'Docker', 'Serilog', 'Postman'],
-  domain: ['Data governance', 'NDMO', 'NDI', 'PDPL'],
-  spoken: ['Arabic (native)', 'English (professional working proficiency)'],
+  frontend: ['React', 'Next.js', 'Astro', 'Vite', 'MUI', 'Tailwind CSS', 'TanStack Query', 'Zustand', 'React Hook Form', 'Yup', 'Bootstrap', 'HTML', 'CSS'],
+  ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM', 'LLM integration', 'Tesseract OCR'],
+  cloudAndTools: ['Git', 'GitHub Actions (CI/CD)', 'Azure App Service', 'Google Cloud Run', 'Docker', 'Swagger', 'Postman', 'Serilog'],
+  domain: ['Data governance', 'NDI', 'PDPL'],
+  spoken: ['Arabic (native)', 'English (fluent)'],
 }
 
 export const timeline = [
@@ -231,15 +223,15 @@ export const timeline = [
     title: 'Software Engineer · DStation',
     place: 'Riyadh, Saudi Arabia',
     points: [
-      'Building and testing Django REST Framework endpoints test-first (TDD) within DDD-structured modules.',
-      'Contributing to a data governance and compliance product aligned with NDMO, NDI and PDPL.',
-      'Validating features against business requirements and filing reproducible defect reports.',
+      'Developing and testing RESTful APIs with Django REST Framework, PostgreSQL and pytest, following TDD and DDD.',
+      'Analyzing compliance workflows, assessment logic and evidence requirements for the NDI and PDPL products.',
+      'Contributing to the new NCA cybersecurity product, turning its business requirements into implementation rules.',
     ],
   },
   {
     hash: 'b0j2026',
     ref: 'internship',
-    date: 'Jul 2026 – Sep 2026',
+    date: 'Jul 2026 – Nov 2026',
     title: 'IT Department Intern · Bank of Jordan',
     place: 'Ramallah, Palestine',
     link: { label: 'internship certificate', href: 'https://drive.google.com/file/d/1wGizIAIbqAQvKdyCF2dsFm89LNo5RyZH/view' },

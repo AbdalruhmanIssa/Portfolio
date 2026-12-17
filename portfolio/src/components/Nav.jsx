@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile } from '../data'
+import { profile, wip } from '../data'
 import { GithubIcon } from './ui'
 
 const tabs = [
@@ -9,7 +9,7 @@ const tabs = [
   { id: 'skills', label: 'skills.json' },
   { id: 'experience', label: 'experience.log' },
   { id: 'contact', label: 'contact.sh' },
-]
+].filter((t) => t.id !== 'wip' || wip.items.length > 0) // the wip section hides itself when empty
 
 export default function Nav() {
   const [active, setActive] = useState('home')

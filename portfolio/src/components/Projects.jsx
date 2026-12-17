@@ -105,9 +105,11 @@ function FeaturedProject({ p, index }) {
   return (
     <Reveal>
       <Window title={`~/projects/${p.id}`} right={<span className="font-mono text-xs text-faint">0{index + 1}</span>}>
-        <div className="border-b border-line">
-          <Gallery items={p.gallery} />
-        </div>
+        {p.gallery?.length > 0 && (
+          <div className="border-b border-line">
+            <Gallery items={p.gallery} />
+          </div>
+        )}
 
         <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[1fr_1.15fr]">
           <div className="flex flex-col gap-5">

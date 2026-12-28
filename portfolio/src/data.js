@@ -56,6 +56,7 @@ export const featured = [
     ],
     gallery: [
       { src: img('brainova/app-ai-result.jpg'), name: 'ai-result.png', caption: 'AI diagnosis with Grad-CAM heatmap, served by my FastAPI service' },
+      { src: img('brainova/app-llm-explanation.jpg'), name: 'explanation.png', caption: 'Plain-language LLM explanation of a moderate-confidence result, checked in code' },
       { src: img('brainova/app-supervisor-dashboard.jpg'), name: 'supervisor.png', caption: 'Supervisor dashboard: reports per day and AI predictions' },
       { src: img('brainova/app-my-cases.jpg'), name: 'feedback.png', caption: 'Supervisor feedback on a student case' },
       { src: img('brainova/app-admin-roles.jpg'), name: 'admin.png', caption: 'Admin dashboard: role distribution and permissions' },

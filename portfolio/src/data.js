@@ -62,6 +62,7 @@ export const featured = [
       { src: img('brainova/app-admin-roles.jpg'), name: 'admin.png', caption: 'Admin dashboard: role distribution and permissions' },
       { src: img('brainova/app-report-details.jpg'), name: 'case.png', caption: 'Case details: MRI, prediction and student answers' },
       { src: img('brainova/app-pdf-report.jpg'), name: 'report.pdf', caption: 'Generated PDF case report' },
+      { src: img('brainova/github-actions.jpg'), name: 'ci-cd.png', caption: 'GitHub Actions: passing CI, secret-scan and deploy runs on the backend' },
       { src: img('brainova/app-home.jpg'), name: 'home.png', caption: 'Brainova landing page (frontend by teammate)' },
       { src: img('brainova/app-brain-3d.jpg'), name: 'brain-3d.png', caption: 'Interactive 3D brain model (frontend by teammate)' },
     ],

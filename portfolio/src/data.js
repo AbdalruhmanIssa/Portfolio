@@ -221,14 +221,14 @@ export const projects = [
 ]
 
 export const skills = {
-  languages: ['Python', 'C#', 'SQL', 'JavaScript'],
-  backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'Celery', 'REST APIs'],
+  languages: ['Python', 'C#', 'SQL', 'JavaScript', 'TypeScript'],
+  backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'Celery', 'Stripe', 'REST APIs'],
   databases: ['PostgreSQL', 'SQL Server', 'Redis'],
   architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'pytest', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],
   frontend: ['React', 'Next.js', 'Astro', 'Vite', 'MUI', 'Tailwind CSS', 'TanStack Query', 'Zustand', 'React Hook Form', 'Yup', 'Bootstrap', 'HTML', 'CSS'],
   ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM', 'LLM integration', 'Tesseract OCR'],
   cloudAndTools: ['Git', 'GitHub Actions (CI/CD)', 'Azure App Service', 'Google Cloud Run', 'Docker', 'Swagger', 'Postman', 'Serilog'],
-  domain: ['Data governance', 'NDI', 'PDPL'],
+  domain: ['Data governance', 'NDI', 'PDPL', 'NCA'],
   spoken: ['Arabic (native)', 'English (fluent)'],
 }
 

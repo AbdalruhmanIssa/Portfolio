@@ -65,7 +65,7 @@ export default function Wip() {
         {wip.items.map((p) => (
           <Reveal key={p.name}>
             <Window title={`${p.name.toLowerCase()} — main`} right={<span className="sr-only">running</span>}>
-              <div className="grid lg:grid-cols-[1.6fr_1fr]">
+              <div className={p.roadmap ? 'grid lg:grid-cols-[1.6fr_1fr]' : undefined}>
                 <div className="space-y-5 p-5 sm:p-7">
                   <div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -95,25 +95,29 @@ export default function Wip() {
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-sm">
-                    {p.links.map((l) => (
-                      <a
-                        key={l.label}
-                        href={l.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-blue hover:underline"
-                      >
-                        {l.label}
-                        <ArrowUpRight className="size-3.5" />
-                      </a>
-                    ))}
-                  </div>
+                  {p.links && (
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-sm">
+                      {p.links.map((l) => (
+                        <a
+                          key={l.label}
+                          href={l.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-blue hover:underline"
+                        >
+                          {l.label}
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                <div className="border-t border-line bg-bg/40 p-5 sm:p-7 lg:border-t-0 lg:border-l">
-                  <Roadmap steps={p.roadmap} />
-                </div>
+                {p.roadmap && (
+                  <div className="border-t border-line bg-bg/40 p-5 sm:p-7 lg:border-t-0 lg:border-l">
+                    <Roadmap steps={p.roadmap} />
+                  </div>
+                )}
               </div>
             </Window>
           </Reveal>

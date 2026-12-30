@@ -221,7 +221,7 @@ export const projects = [
 ]
 
 export const skills = {
-  languages: ['Python', 'C#', 'SQL', 'JavaScript'],
+  languages: ['Python', 'C#', 'SQL', 'JavaScript', 'TypeScript'],
   backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'Celery', 'REST APIs'],
   databases: ['PostgreSQL', 'SQL Server', 'Redis'],
   architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'pytest', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],

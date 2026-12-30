@@ -154,6 +154,7 @@ export const wip = {
         'Set up to run on Chromium, Firefox and WebKit, with a GitHub Actions workflow on every push to main.',
       ],
       stack: ['Playwright', 'TypeScript', 'GitHub Actions'],
+      links: [{ label: 'code', href: `${GH}/playwright-automation` }],
     },
   ],
 }

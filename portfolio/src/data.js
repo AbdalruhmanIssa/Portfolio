@@ -139,9 +139,24 @@ export const featured = [
 
 // "currently building" section. Keep it to 1–3 items, bump `updated` when you edit,
 // and move an item into `featured` or `projects` once it's done. Empty hides the section.
+// `links` and `roadmap` are optional; leave them out to keep an item low-key.
 export const wip = {
-  updated: 'Dec 17, 2026',
-  items: [],
+  updated: 'Dec 30, 2026',
+  items: [
+    {
+      name: 'Playwright Automation',
+      tagline: 'End-to-end browser testing in TypeScript',
+      started: 'Dec 2026',
+      summary:
+        'Practice project: I test APIs with pytest and xUnit, and I am now learning to test web apps the way a user sees them, in a real browser. It is at an early stage.',
+      points: [
+        'Writing end-to-end tests with user-facing locators and auto-waiting assertions, starting with login on a public demo shop.',
+        'Set up to run on Chromium, Firefox and WebKit, with a GitHub Actions workflow on every push to main.',
+      ],
+      stack: ['Playwright', 'TypeScript', 'GitHub Actions'],
+      links: [{ label: 'code', href: `${GH}/playwright-automation` }],
+    },
+  ],
 }
 
 export const projects = [

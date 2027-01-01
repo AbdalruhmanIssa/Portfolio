@@ -141,19 +141,21 @@ export const featured = [
 // and move an item into `featured` or `projects` once it's done. Empty hides the section.
 // `links` and `roadmap` are optional; leave them out to keep an item low-key.
 export const wip = {
-  updated: 'Dec 30, 2026',
+  updated: 'Jan 1, 2027',
   items: [
     {
       name: 'Playwright Automation',
       tagline: 'End-to-end browser testing in TypeScript',
       started: 'Dec 2026',
       summary:
-        'Practice project: I test APIs with pytest and xUnit, and I am now learning to test web apps the way a user sees them, in a real browser. It is at an early stage.',
+        'Practice project: I test APIs with pytest and xUnit, and I am now learning to test web apps the way a user sees them, in a real browser. The suite runs against Sauce Demo, a public demo shop.',
       points: [
-        'Writing end-to-end tests with user-facing locators and auto-waiting assertions, starting with login on a public demo shop.',
+        'Covers the main shopping flow: login, adding and removing cart items, sorting by price, and checkout from login to order confirmation.',
+        'Tests error cases too: a locked-out user, an empty username and a missing first name at checkout.',
+        'Moving the tests to the Page Object Model: login, cart and sort tests already share LoginPage and ProductsPage classes.',
         'Set up to run on Chromium, Firefox and WebKit, with a GitHub Actions workflow on every push to main.',
       ],
-      stack: ['Playwright', 'TypeScript', 'GitHub Actions'],
+      stack: ['Playwright', 'TypeScript', 'Page Object Model', 'GitHub Actions'],
       links: [{ label: 'code', href: `${GH}/playwright-automation` }],
     },
   ],
@@ -224,7 +226,7 @@ export const skills = {
   languages: ['Python', 'C#', 'SQL', 'JavaScript', 'TypeScript'],
   backend: ['Django', 'Django REST Framework', 'ASP.NET Core Web API', 'Entity Framework Core', 'FastAPI', 'SignalR', 'ASP.NET Identity', 'Celery', 'Stripe', 'REST APIs'],
   databases: ['PostgreSQL', 'SQL Server', 'Redis'],
-  architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'pytest', 'xUnit', 'Moq', 'Integration testing', 'Functional & exploratory testing'],
+  architectureAndTesting: ['DDD', 'TDD', 'N-tier architecture', 'pytest', 'xUnit', 'Moq', 'Playwright', 'Integration testing', 'Functional & exploratory testing'],
   frontend: ['React', 'Next.js', 'Astro', 'Vite', 'MUI', 'Tailwind CSS', 'TanStack Query', 'Zustand', 'React Hook Form', 'Yup', 'Bootstrap', 'HTML', 'CSS'],
   ai: ['TensorFlow / Keras', 'OpenCV', 'Grad-CAM', 'LLM integration', 'Tesseract OCR'],
   cloudAndTools: ['Git', 'GitHub Actions (CI/CD)', 'Azure App Service', 'Google Cloud Run', 'Docker', 'Swagger', 'Postman', 'Serilog'],
